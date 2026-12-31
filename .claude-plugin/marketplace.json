@@ -1,0 +1,13 @@
+{
+  "name": "minimal-ai",
+  "owner": {
+    "name": "minimal-ai"
+  },
+  "plugins": [
+    {
+      "name": "model-routing",
+      "source": "./model-routing",
+      "description": "Routes each task to the right model: a cheap reader for documents, an expert for hard reasoning, and a manual /expert command."
+    }
+  ]
+}

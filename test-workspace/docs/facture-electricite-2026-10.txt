@@ -1,0 +1,9 @@
+FOURNISSEUR D'ÉLECTRICITÉ (document fictif pour essai)
+Facture n° F-2026-10-0042
+Date de facture : 5 octobre 2026
+Période : 1er septembre 2026 au 30 septembre 2026
+
+Consommation : 312 kWh
+Montant TTC : 87,40 euros
+Date limite de paiement : 20 octobre 2026
+Mode de paiement : prélèvement automatique
