@@ -3,7 +3,9 @@
 that is currently applied on this computer.
 
 Usage:
-    apply_settings.py <settings.json> [--only key1,key2] [--remove key3,key4]
+    apply_settings.py [settings.json] [--only key1,key2] [--remove key3,key4]
+
+Without a settings file, uses claude-desktop-config.json next to this script.
 
 - Never touches the sign-in (provider, credential kind, API key).
 - Keeps a backup of the previous configuration next to the app data.
@@ -31,10 +33,16 @@ def app_dir() -> Path:
 
 
 def main() -> int:
-    if len(sys.argv) < 2:
-        print(__doc__)
+    if len(sys.argv) > 1 and not sys.argv[1].startswith("--"):
+        settings_file = Path(sys.argv[1])
+    else:
+        settings_file = Path(__file__).resolve().parent / "claude-desktop-config.json"
+    if not settings_file.is_file():
+        print(f"Fichier de réglages introuvable : {settings_file}")
+        print("La commande a peut-être été coupée au collage. Relance-la sans argument :")
+        print(f"  python3 {Path(__file__).resolve()}")
         return 2
-    wanted = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    wanted = json.loads(settings_file.read_text(encoding="utf-8"))
     if "--only" in sys.argv:
         only = set(sys.argv[sys.argv.index("--only") + 1].split(","))
         wanted = {k: v for k, v in wanted.items() if k in only}
@@ -44,6 +52,10 @@ def main() -> int:
 
     base = app_dir()
     library = base / "configLibrary"
+    if not (library / "_meta.json").is_file():
+        print(f"Configuration de Claude Desktop introuvable dans : {library}")
+        print("Ouvre d'abord Claude Desktop et connecte-toi avec la clé API, puis relance.")
+        return 2
     meta = json.loads((library / "_meta.json").read_text(encoding="utf-8"))
     target = library / f"{meta['appliedId']}.json"
     current = json.loads(target.read_text(encoding="utf-8"))

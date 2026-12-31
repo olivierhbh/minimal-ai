@@ -62,8 +62,10 @@ Sur Linux (Python est déjà là) :
 
 ```
 git clone https://github.com/olivierhbh/minimal-ai
-python3 minimal-ai/desktop-config/apply_settings.py minimal-ai/desktop-config/claude-desktop-config.json
+python3 minimal-ai/desktop-config/apply_settings.py
 ```
+
+Colle une ligne à la fois : une longue commande peut être coupée au collage.
 
 Avant de lancer, change la première phrase de `organizationInstructions` dans
 `claude-desktop-config.json` si elle ne décrit pas la personne.
