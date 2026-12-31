@@ -11,6 +11,9 @@
   "autoModeEnabled": true,
   "skipApprovalsEnabled": false,
   "scheduledTasksEnabled": true,
+  "allowedEgressHosts": [
+    "*"
+  ],
   "builtinBrowserEnabled": true,
   "builtinBrowserSignInCodesEnabled": false,
   "builtinBrowserDefaultDomainPolicy": "allow",
@@ -18,6 +21,11 @@
     {
       "source": "github",
       "repo": "olivierhbh/minimal-ai",
+      "installationPreference": "available"
+    },
+    {
+      "source": "github",
+      "repo": "anthropics/claude-plugins-official",
       "installationPreference": "available"
     }
   ],

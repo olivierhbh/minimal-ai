@@ -14,13 +14,14 @@ Ils sont dans le fichier `claude-desktop-config.json`, à côté de cette page.
 | `inferenceModels` | Sonnet 5.6, Opus 5.6, Haiku 5.5 | Liste des modèles. Le premier est le modèle par défaut. |
 | `defaultModelEffort` | `medium` | Effort du modèle par défaut. |
 | `alwaysStartWithDefaultModel` | `true` | Chaque nouvelle conversation repart sur le modèle par défaut. |
+| `allowedEgressHosts` | `["*"]` | Accès réseau ouvert pour les tâches : lecture de pages web, catalogues de plugins. Sans ce réglage, l'onglet Claude refuse toute lecture de page. |
 | `builtinBrowserEnabled` | `true` | Navigateur intégré. |
 | `builtinBrowserDefaultDomainPolicy` | `allow` | Tout Internet est accessible (recherches comprises). Règle commune à toutes les installations. Si `builtinBrowserAllowedDomains` est présent dans la configuration, le retirer. |
 | `builtinBrowserSignInCodesEnabled` | `false` | Claude ne va pas chercher les codes de connexion dans les e-mails. |
 | `skipApprovalsEnabled` | `false` | Pas de mode « sans aucune demande d'accord ». |
 | `autoModeEnabled` | `true` | Mode Auto proposé dans l'onglet Claude. |
 | `scheduledTasksEnabled` | `true` | Tâches planifiées. |
-| `allowedPluginMarketplaces` | dépôt `olivierhbh/minimal-ai` | Catalogue de plugins. La machine doit avoir git. |
+| `allowedPluginMarketplaces` | `olivierhbh/minimal-ai`, `anthropics/claude-plugins-official` | Catalogues de plugins proposés dans la page Plug-ins. La machine doit avoir git. |
 | `organizationInstructions` | texte | Consignes ajoutées à toutes les conversations. |
 
 ## Où est la configuration
