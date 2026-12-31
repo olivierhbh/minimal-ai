@@ -17,6 +17,8 @@ Durée : environ 30 minutes. À faire une fois, sur la machine de la personne.
 ## 2. Vérifier la machine (Linux)
 
 - Distribution : Ubuntu 22.04 ou plus, ou Debian 12 ou plus. Fedora et Arch ne sont pas pris en charge.
+  Les dérivées d'Ubuntu (Linux Mint 22, basée sur Ubuntu 24.04) ne sont pas testées par l'éditeur :
+  la doc dit qu'elles « peuvent marcher ».
 - Mémoire : 8 Go au minimum, 16 Go conseillés. Disque : 25 Go libres.
 - Virtualisation activée dans le BIOS. Les tâches tournent dans une machine virtuelle (KVM).
   Sans elle, Claude ne peut ni lancer de commandes ni créer de fichiers Word, Excel ou PDF.
