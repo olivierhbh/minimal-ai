@@ -15,13 +15,12 @@ Ils sont dans le fichier `claude-desktop-config.json`, à côté de cette page.
 | `defaultModelEffort` | `medium` | Effort du modèle par défaut. |
 | `alwaysStartWithDefaultModel` | `true` | Chaque nouvelle conversation repart sur le modèle par défaut. |
 | `builtinBrowserEnabled` | `true` | Navigateur intégré. |
-| `builtinBrowserDefaultDomainPolicy` | `block` | Claude ne peut agir que sur les sites de la liste. |
-| `builtinBrowserAllowedDomains` | liste | Sites autorisés pour Claude (messageries, organismes). À compléter selon la personne. `exemple.fr` ne couvre que `www` : ajouter `*.exemple.fr` pour les sous-domaines. |
+| `builtinBrowserDefaultDomainPolicy` | `allow` | Tout Internet est accessible (recherches comprises). Règle commune à toutes les installations. Si `builtinBrowserAllowedDomains` est présent dans la configuration, le retirer. |
 | `builtinBrowserSignInCodesEnabled` | `false` | Claude ne va pas chercher les codes de connexion dans les e-mails. |
 | `skipApprovalsEnabled` | `false` | Pas de mode « sans aucune demande d'accord ». |
 | `autoModeEnabled` | `true` | Mode Auto proposé dans l'onglet Claude. |
 | `scheduledTasksEnabled` | `true` | Tâches planifiées. |
-| `allowedPluginMarketplaces` | dépôt `olivierhbh/minimal-ai` | Catalogue de plugins (dépôt privé : la machine doit avoir git et un accès au dépôt). |
+| `allowedPluginMarketplaces` | dépôt `olivierhbh/minimal-ai` | Catalogue de plugins. La machine doit avoir git. |
 | `organizationInstructions` | texte | Consignes ajoutées à toutes les conversations. |
 
 ## Où est la configuration

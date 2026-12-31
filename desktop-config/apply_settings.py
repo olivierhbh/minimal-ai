@@ -3,7 +3,7 @@
 that is currently applied on this computer.
 
 Usage:
-    apply_settings.py <settings.json> [--only key1,key2]
+    apply_settings.py <settings.json> [--only key1,key2] [--remove key3,key4]
 
 - Never touches the sign-in (provider, credential kind, API key).
 - Keeps a backup of the previous configuration next to the app data.
@@ -38,6 +38,9 @@ def main() -> int:
     if "--only" in sys.argv:
         only = set(sys.argv[sys.argv.index("--only") + 1].split(","))
         wanted = {k: v for k, v in wanted.items() if k in only}
+    to_remove = []
+    if "--remove" in sys.argv:
+        to_remove = sys.argv[sys.argv.index("--remove") + 1].split(",")
 
     base = app_dir()
     library = base / "configLibrary"
@@ -59,6 +62,14 @@ def main() -> int:
             current[key] = value
             changed.append(key)
 
+    removed = []
+    for key in to_remove:
+        if key in PROTECTED:
+            skipped.append(key)
+        elif key in current:
+            del current[key]
+            removed.append(key)
+
     tmp = target.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(current, indent=2, ensure_ascii=False), encoding="utf-8")
     os.chmod(tmp, 0o600)
@@ -67,6 +78,7 @@ def main() -> int:
     print("configuration :", target.name)
     print("sauvegarde    :", backup)
     print("modifiées     :", changed or "aucune")
+    print("retirées      :", removed or "aucune")
     print("non touchées  :", skipped or "aucune", "(connexion)")
     print("clés présentes:", sorted(current))
     return 0
