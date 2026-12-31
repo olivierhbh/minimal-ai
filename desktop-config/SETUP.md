@@ -17,6 +17,7 @@ Ils sont dans le fichier `claude-desktop-config.json`, à côté de cette page.
 | `builtinBrowserEnabled` | `true` | Navigateur intégré. |
 | `autoModeEnabled` | `true` | Mode Auto proposé dans l'onglet Claude. |
 | `scheduledTasksEnabled` | `true` | Tâches planifiées. |
+| `allowedPluginMarketplaces` | dépôt `olivierhbh/minimal-ai` | Catalogue de plugins (dépôt privé : la machine doit avoir git et un accès au dépôt). |
 | `organizationInstructions` | texte | Consignes ajoutées à toutes les conversations. |
 
 ## Où est la configuration
