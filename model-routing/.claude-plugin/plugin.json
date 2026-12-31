@@ -1,5 +1,5 @@
 {
   "name": "model-routing",
-  "description": "Routes each task to the right model: a cheap reader for documents, an expert for hard reasoning, and a manual /expert command.",
-  "version": "0.1.0"
+  "description": "Routes each task to the right model: a cheap reader for documents and an expert for hard reasoning and scam checks.",
+  "version": "0.2.0"
 }
